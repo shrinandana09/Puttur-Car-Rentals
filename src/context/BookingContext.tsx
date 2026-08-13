@@ -135,10 +135,16 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       if (filters.max_price < 5000) queryParams.set('max_price', String(filters.max_price));
       if (filters.search_query) queryParams.set('search', filters.search_query);
 
-      const res = await fetch(`/api/cars?${queryParams.toString()}`);
+      const url = `/api/cars?${queryParams.toString()}`;
+      console.log('Fetching cars from:', url);
+      const res = await fetch(url);
+      console.log('Response status:', res.status);
       if (res.ok) {
         const data = await res.json();
+        console.log('Received cars:', data.length, data);
         setCars(data);
+      } else {
+        console.error('API error response:', res.statusText);
       }
     } catch (e) {
       console.error("Error fetching cars:", e);
@@ -162,6 +168,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   }, [user]);
 
   useEffect(() => {
+    console.log('BookingContext useEffect triggered, calling fetchCars');
     fetchCars();
   }, [fetchCars]);
 
