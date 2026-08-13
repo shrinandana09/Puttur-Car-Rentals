@@ -1,0 +1,6 @@
+{
+  "name": "Puttur Car Rentals",
+  "description": "Puttur Car Rentals - Premium & Budget Self Drive Car Rentals featuring real-time availability, KA 21 & KA 19 local fleet, instant booking, and KYC verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
